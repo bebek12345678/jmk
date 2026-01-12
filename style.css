@@ -1,0 +1,152 @@
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  min-height: 100vh;
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* background blur */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url("Lumi/bg.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  filter: blur(8px);
+  transform: scale(1.1); /* cegah tepi blur terpotong */
+  z-index: -1;
+}
+
+
+.container {
+  max-width: 1600px;
+  width: 100%;
+  background: rgba(46, 46, 46, 0.575);
+  padding: 40px 30px;
+  border-radius: 20px;
+  box-shadow: 0 20px 40px rgba(255, 255, 255, 0.486);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  text-align: center;
+  border: 1px solid rgba(248, 248, 248, 0.911);
+}
+
+h1 {
+  font-size: 2.5rem;
+  margin-bottom: 20px;
+  color: rgb(241, 241, 241);
+}
+
+p {
+  font-size: 1rem;
+  margin-bottom: 30px;
+  color: antiquewhite;
+  text-align: center;
+}
+
+.Album {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.PHOTO img {
+  width: 50%;
+  height: auto;
+  border-radius: 12px;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.89);
+  cursor: pointer;
+}
+
+.PHOTO img:hover {
+  transform: scale(1.05);
+}
+
+.PHOTO img:active {
+  transform: scale(1);
+}
+
+/* 🔁 Tambahan: responsif font dan padding di layar kecil */
+@media (max-width: 600px) {
+  .container {
+    padding: 30px 20px;
+  }
+
+  h1 {
+    font-size: 1.8rem;
+  }
+
+  p {
+    font-size: 0.95rem;
+  }
+
+  .Album {
+    grid-template-columns: 1fr;
+  }
+}
+
+.popup {
+  top: 0px;
+  left: 0px;
+  z-index: 1000;
+  position: fixed;
+  background-color: rgba(0, 0, 0, 0.233);
+  width: 100%;
+  height: 100%;
+  backdrop-filter: blur(7px);
+  justify-content: center;
+  align-items: center;
+  display: none;
+}
+
+.close {
+  position: absolute;
+  font-size: 60px;
+  top: 20px;
+  right: 70px;
+  color: rgb(255, 255, 255);
+  cursor: pointer;
+  z-index: 1001;
+}
+
+.close:hover {
+  transform: scale(1.2);
+  color: red;
+}
+
+@keyframes fade {
+  from {
+    opacity: 0.1;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.popup-img {
+  max-width: 90%;
+  max-height: 90%;
+  border-radius: 15px;
+  box-shadow: 0 5px 10px rgba(214, 214, 214, 0.822);
+  animation: fade 0.4s ease;
+}
